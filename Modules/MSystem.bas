@@ -12,9 +12,9 @@ End Function
 '        ShRZ5 = s \ &H20&
 '    End If
 'End Function
-
-Public Function ShR5(s As Long) As Long
-    ShR5 = (s And &HFFFFFFE0) \ &H20&
-End Function
-
+'
+'Public Function ShR5(s As Long) As Long
+'    ShR5 = (s And &HFFFFFFE0) \ &H20&
+'End Function
+'
 
