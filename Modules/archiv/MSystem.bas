@@ -1,10 +1,10 @@
 Attribute VB_Name = "MSystem"
 Option Explicit
-
-Public Function Inc(val As Long) As Long
-    Inc = val + 1
-End Function
-
+'
+'Public Function Inc(val As Long) As Long
+'    Inc = val + 1
+'End Function
+'
 'Public Function ShRZ5(s As Long) As Long
 '    If s And &H80000000 Then
 '        ShRZ5 = &H4000000 Or (s And &H7FFFFFFF) \ &H20&

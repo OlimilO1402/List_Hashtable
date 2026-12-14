@@ -2,7 +2,7 @@ Attribute VB_Name = "MMain"
 Option Explicit
 
 Public Sub Main()
-    MChars.InitPointers
-    MHashHelpers.InitPrime
+    MMath.Init
+    MString.InitPointers
     FMain.Show
 End Sub

@@ -160,14 +160,14 @@ Private Sub Form_Load()
 End Sub
 
 Private Sub Form_Unload(Cancel As Integer)
-    Call MChars.DeleteStringPointers
+    MString.DeleteStringPointers
 End Sub
 
 Private Sub Form_Resize()
-    Dim l As Single, T As Single, W As Single, h As Single
-    l = List1.Left: T = List1.Top
-    W = Me.ScaleWidth - l: h = Me.ScaleHeight - T
-    If W > 0 And h > 0 Then Call List1.Move(l, T, W, h)
+    Dim l As Single, t As Single, w As Single, h As Single
+    l = List1.Left: t = List1.Top
+    w = Me.ScaleWidth - l: h = Me.ScaleHeight - t
+    If w > 0 And h > 0 Then Call List1.Move(l, t, w, h)
 End Sub
 
 
@@ -177,8 +177,8 @@ Private Sub Command2_Click()
     Dim mess As String
     Dim i As Long
     Dim n As Long
-    If IsNumeric(Text1.Text) Then
-        n = CLng(Text1.Text)
+    If IsNumeric(Text1.text) Then
+        n = CLng(Text1.text)
     Else
         n = 100
     End If
@@ -194,7 +194,7 @@ Private Sub Command2_Click()
     m_SW.SStop
     mess = "The collection now contains: " & CStr(m_Col.Count) & " elements. " & vbCrLf & _
            "with a capacity of: " & CStr("Capacity") & vbCrLf & _
-           "Time needed to fill the collection: " & m_SW.ElapsedToString & vbCrLf & _
+           "Time needed to fill the collection: " & m_SW.Elapsed_ToStr & vbCrLf & _
            "Show the hashtable in the listbox?"
            
     If MsgBox(mess, vbYesNo) = vbYes Then
@@ -205,7 +205,7 @@ Private Sub Command2_Click()
         Call CollectionToListBox(m_Col, List1)
         List1.Visible = True
         m_SW.SStop
-        mess = "Time needed to fill the listbox: " & m_SW.ElapsedToString
+        mess = "Time needed to fill the listbox: " & m_SW.Elapsed_ToStr
         MsgBox mess
     End If
     Label2.Caption = "Count: " & CStr(m_Col.Count)
@@ -254,8 +254,8 @@ Private Sub Command1_Click()
     Dim mess As String
     Dim i As Long
     Dim n As Long
-    If IsNumeric(Text1.Text) Then
-        n = CLng(Text1.Text)
+    If IsNumeric(Text1.text) Then
+        n = CLng(Text1.text)
     Else
         n = 100
     End If
@@ -270,7 +270,7 @@ Private Sub Command1_Click()
     m_SW.SStop
     mess = "The hashtable now contains: " & CStr(m_HT.Count) & " elements. " & vbCrLf & _
            "with a capacity of: " & CStr(m_HT.Capacity) & vbCrLf & _
-           "Time needed to fill the hashtable: " & m_SW.ElapsedToString & vbCrLf & _
+           "Time needed to fill the hashtable: " & m_SW.Elapsed_ToStr & vbCrLf & _
            "Show the hashtable in the listbox?"
            
     If MsgBox(mess, vbYesNo) = vbYes Then
@@ -280,7 +280,7 @@ Private Sub Command1_Click()
         Call m_HT.ToListBox(List1)
         List1.Visible = True
         m_SW.SStop
-        mess = "Time needed to fill the listbox: " & m_SW.ElapsedToString
+        mess = "Time needed to fill the listbox: " & m_SW.Elapsed_ToStr
         MsgBox mess
     End If
     Label2.Caption = "Count: " & CStr(m_HT.Count)
